@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shopping List App</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+            margin-top: 60px;
+            background-color: #f4f4f4;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        input {
+            padding: 8px;
+            width: 220px;
+        }
+
+        button {
+            padding: 6px 10px;
+            margin-left: 5px;
+            cursor: pointer;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        li {
+            margin: 10px 0;
+            font-size: 18px;
+        }
+
+        .deleteBtn {
+            margin-left: 10px;
+            background-color: red;
+            color: white;
+            border: none;
+            padding: 4px 8px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>🛒 Shopping List App</h2>
+
+<form id="myForm">
+    <input id="myInput" type="text" placeholder="Enter shopping item">
+    <button>Add</button>
+</form>
+
+<h3>Your Shopping List</h3>
+<ul id="myItem"></ul>
+
+<script>
+    var myForm = document.getElementById("myForm");
+    var myInput = document.getElementById("myInput");
+    var myItem = document.getElementById("myItem");
+
+    myForm.addEventListener("submit", function(event) {
+        event.preventDefault();   // Prevent page refresh
+        createItem(myInput.value);
+    });
+
+    function createItem(inputItems) {
+
+        if (inputItems.trim() === "") {
+            alert("Please enter an item!");
+            return;
+        }
+
+        var items = `<li>
+                        ${inputItems}
+                        <button class="deleteBtn" onclick="deleteElement(this)">Delete</button>
+                     </li>`;
+
+        myItem.insertAdjacentHTML("beforeend", items);
+
+        myInput.value = "";
+        myInput.focus();
+    }
+
+    function deleteElement(ElementToDelete) {
+        ElementToDelete.parentElement.remove();
+    }
+</script>
+
+</body>
+</html>

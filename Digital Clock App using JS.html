@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Digital Clock App</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+            margin-top: 100px;
+            background-color: #111;
+            color: #00ffcc;
+        }
+
+        #clock {
+            font-size: 50px;
+            letter-spacing: 3px;
+        }
+
+        h2 {
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>🕒 Digital Clock</h2>
+<div id="clock"></div>
+
+<script>
+    function updateClock() {
+
+        var now = new Date();
+
+        var hours = now.getHours();
+        var minutes = now.getMinutes();
+        var seconds = now.getSeconds();
+
+        // Add leading zero if needed
+        hours = hours < 10 ? "0" + hours : hours;
+        minutes = minutes < 10 ? "0" + minutes : minutes;
+        seconds = seconds < 10 ? "0" + seconds : seconds;
+
+        document.getElementById("clock").innerHTML =
+            hours + " : " + minutes + " : " + seconds;
+    }
+
+    // Update every second
+    setInterval(updateClock, 1000);
+
+    // Run immediately when page loads
+    updateClock();
+</script>
+
+</body>
+</html>

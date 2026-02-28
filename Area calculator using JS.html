@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Area Calculator App</title>
+</head>
+
+<body>
+
+<h2>Area Calculator Using JavaScript</h2>
+<p id="result"></p>
+
+<script>
+    var choice = prompt(
+    "Welcome to Area Calculator 😊\n\n" +
+    "Please Enter your Choice:\n" +
+    "1. Area of Rectangle\n" +
+    "2. Area of Triangle\n" +
+    "3. Area of Circle\n" +
+    "4. Area of Parallelogram"
+    );
+
+    var output = "";
+
+    if (choice == '1') {
+        var l = prompt("Enter the Length:");
+        var b = prompt("Enter the Breadth:");
+        var result = Number(l) * Number(b);
+        output = "Area of Rectangle is: " + result;
+    }
+
+    else if (choice == '2') {
+        var h = prompt("Enter the Height:");
+        var b = prompt("Enter the Base:");
+        var result = (Number(h) * Number(b)) / 2;
+        output = "Area of Triangle is: " + result;
+    }
+
+    else if (choice == '3') {
+        var r = prompt("Enter the Radius:");
+        var result = Math.PI * Number(r) * Number(r);
+        output = "Area of Circle is: " + result.toFixed(2);
+    }
+
+    else if (choice == '4') {
+        var h = prompt("Enter the Height:");
+        var cb = prompt("Enter the Corresponding Base:");
+        var result = Number(h) * Number(cb);
+        output = "Area of Parallelogram is: " + result;
+    }
+
+    else {
+        output = "Invalid Choice! Please refresh and try again.";
+    }
+
+    // Display result on webpage
+    document.getElementById("result").innerHTML = output;
+
+</script>
+
+</body>
+</html>Area calculator using JS

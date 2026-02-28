@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Counter App</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+            margin-top: 100px;
+        }
+
+        #count {
+            font-size: 60px;
+            margin: 20px;
+        }
+
+        button {
+            padding: 8px 15px;
+            margin: 5px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>🔢 Counter App</h2>
+
+<div id="count">0</div>
+
+<button onclick="increase()">Increase</button>
+<button onclick="decrease()">Decrease</button>
+<button onclick="reset()">Reset</button>
+
+<script>
+    var count = 0;
+
+    function updateDisplay() {
+        document.getElementById("count").innerHTML = count;
+    }
+
+    function increase() {
+        count++;
+        updateDisplay();
+    }
+
+    function decrease() {
+        count--;
+        updateDisplay();
+    }
+
+    function reset() {
+        count = 0;
+        updateDisplay();
+    }
+</script>
+
+</body>
+</html>

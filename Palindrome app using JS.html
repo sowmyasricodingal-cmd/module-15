@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Palindrome Checker App</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 60px;
+        }
+        input {
+            padding: 8px;
+            width: 200px;
+        }
+        button {
+            padding: 8px 12px;
+            margin-top: 10px;
+        }
+        #result {
+            font-weight: bold;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Palindrome Checker App</h2>
+
+<input type="text" id="textInput" placeholder="Enter a word">
+<br>
+<button onclick="checkPalindrome()">Check</button>
+
+<p id="result"></p>
+
+<script>
+    function checkPalindrome() {
+
+        var text = document.getElementById("textInput").value;
+
+        // Convert to lowercase for proper checking
+        var original = text.toLowerCase();
+
+        // Reverse the string
+        var reversed = original.split("").reverse().join("");
+
+        if (original === reversed && original !== "") {
+            document.getElementById("result").innerHTML =
+                "✅ It is a Palindrome!";
+        } 
+        else if (original === "") {
+            document.getElementById("result").innerHTML =
+                "⚠ Please enter a word.";
+        }
+        else {
+            document.getElementById("result").innerHTML =
+                "❌ It is NOT a Palindrome.";
+        }
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Today Calendar</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+            margin-top: 100px;
+            background-color: #f4f4f4;
+        }
+
+        .calendar {
+            display: inline-block;
+            padding: 20px 40px;
+            background-color: white;
+            box-shadow: 0px 0px 10px gray;
+            border-radius: 10px;
+        }
+
+        #day {
+            font-size: 28px;
+            font-weight: bold;
+            color: #ff5733;
+        }
+
+        #date {
+            font-size: 50px;
+            margin: 10px 0;
+        }
+
+        #monthYear {
+            font-size: 22px;
+            color: #555;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>📅 Today Calendar</h2>
+
+<div class="calendar">
+    <div id="day"></div>
+    <div id="date"></div>
+    <div id="monthYear"></div>
+</div>
+
+<script>
+    var today = new Date();
+
+    var days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+    var months = ["January", "February", "March", "April", "May", "June",
+                  "July", "August", "September", "October", "November", "December"];
+
+    var dayName = days[today.getDay()];
+    var date = today.getDate();
+    var month = months[today.getMonth()];
+    var year = today.getFullYear();
+
+    document.getElementById("day").innerHTML = dayName;
+    document.getElementById("date").innerHTML = date;
+    document.getElementById("monthYear").innerHTML = month + " " + year;
+</script>
+
+</body>
+</html>

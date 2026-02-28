@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Random Number App</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+            margin-top: 100px;
+        }
+
+        #number {
+            font-size: 60px;
+            margin: 20px;
+        }
+
+        button {
+            padding: 8px 15px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>🎲 Random Number App</h2>
+<p>Click the button to Stop/Start</p>
+
+<div id="number">0</div>
+<button onclick="toggleNumber()">Click Me</button>
+
+<script>
+    var interval;
+    var clickCount = 0;
+
+    function changeNumber() {
+        var random = Math.floor(Math.random() * 100); // 0 to 99
+        document.getElementById("number").innerHTML = random;
+    }
+
+    function toggleNumber() {
+        clickCount++;
+
+        if (clickCount % 2 !== 0) {
+            // Odd click → Stop
+            clearInterval(interval);
+        } else {
+            // Even click → Start
+            interval = setInterval(changeNumber, 100);
+        }
+    }
+
+    // Start automatically when page loads
+    interval = setInterval(changeNumber, 100);
+</script>
+
+</body>
+</html>

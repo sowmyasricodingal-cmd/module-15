@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Rolling Dice App</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Helvetica, sans-serif;
+            margin-top: 50px;
+        }
+
+        #dice {
+            font-size: 200px;
+        }
+
+        #dice:hover {
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>🎲 Rolling Dice App</h2>
+<p>Click on the dice to Stop/Start rolling</p>
+
+<div id="dice" onclick="stopStart()"></div>
+
+<script>
+    // Dice emojis (1 to 6)
+    var dices = ['&#9856;', '&#9857;', '&#9858;', '&#9859;', '&#9860;', '&#9861;'];
+
+    var stopped = true;
+    var t;  // interval variable
+    var dice;
+
+    // Function to change dice face randomly
+    function change() {
+        var random = Math.floor(Math.random() * 6);
+        dice.innerHTML = dices[random];
+    }
+
+    // Function to start or stop rolling
+    function stopStart() {
+        if (stopped) {
+            stopped = false;
+            t = setInterval(change, 100);  // change every 0.1 seconds
+        } else {
+            clearInterval(t);
+            stopped = true;
+        }
+    }
+
+    // Start rolling when page loads
+    window.onload = function() {
+        dice = document.getElementById("dice");
+        stopStart();
+    }
+</script>
+
+</body>
+</html>
